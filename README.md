@@ -1,5 +1,9 @@
 # Codex Worklog Commentary for Antigravity
 
+[![npm version](https://img.shields.io/npm/v/antigravity-codex-worklog.svg)](https://www.npmjs.com/package/antigravity-codex-worklog)
+[![GitHub release](https://img.shields.io/github/v/release/lemonxiny55/antigravity-codex-worklog)](https://github.com/lemonxiny55/antigravity-codex-worklog/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 English | [简体中文](./README.zh-CN.md)
 
 **Bring OpenAI Codex-style interleaved engineering commentary (`Commentary` / `Tool Preambles`) to Google Antigravity.**
@@ -56,15 +60,31 @@ PR #18 created and CI is green on Node 22/24. No pending review comments remain.
 
 ## Installation
 
+### Option 1: One-Command Install via `npx` (Recommended)
+
+Automatically installs the plugin into `~/.gemini/config/plugins/codex-worklog` on Windows, macOS, and Linux:
+
+```bash
+npx antigravity-codex-worklog@latest
+```
+
+Check installation status:
+
+```bash
+npx antigravity-codex-worklog@latest status
+```
+
+### Option 2: Install via `git clone`
+
 Clone directly into your global Antigravity plugins directory (`~/.gemini/config/plugins/codex-worklog`):
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
 ```
 
-### macOS / Linux
+#### macOS / Linux
 
 ```bash
 git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git ~/.gemini/config/plugins/codex-worklog
@@ -81,25 +101,35 @@ git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git ~/.gemini
 
 ### Update
 
+```bash
+# Via npx
+npx antigravity-codex-worklog@latest update
+```
+
 ```powershell
-# Windows (PowerShell)
+# Or via git (Windows PowerShell)
 git -C "$env:USERPROFILE\.gemini\config\plugins\codex-worklog" pull
 ```
 
 ```bash
-# macOS / Linux
+# Or via git (macOS / Linux)
 git -C ~/.gemini/config/plugins/codex-worklog pull
 ```
 
 ### Uninstall
 
+```bash
+# Via npx
+npx antigravity-codex-worklog@latest uninstall
+```
+
 ```powershell
-# Windows (PowerShell)
+# Or manually (Windows PowerShell)
 Remove-Item -Recurse -Force "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
 ```
 
 ```bash
-# macOS / Linux
+# Or manually (macOS / Linux)
 rm -rf ~/.gemini/config/plugins/codex-worklog
 ```
 
@@ -109,7 +139,10 @@ rm -rf ~/.gemini/config/plugins/codex-worklog
 
 ```text
 antigravity-codex-worklog/
+├── package.json        # npm package & npx CLI entry
 ├── plugin.json         # Antigravity plugin manifest
+├── bin/
+│   └── cli.mjs         # Zero-dependency cross-platform plugin installer CLI
 ├── rules/
 │   └── AGENTS.md       # Always-on global worklog commentary rule (no frontmatter)
 ├── assets/

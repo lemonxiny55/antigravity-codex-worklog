@@ -1,5 +1,9 @@
 # Codex Worklog Commentary（Antigravity 插件）
 
+[![npm version](https://img.shields.io/npm/v/antigravity-codex-worklog.svg)](https://www.npmjs.com/package/antigravity-codex-worklog)
+[![GitHub release](https://img.shields.io/github/v/release/lemonxiny55/antigravity-codex-worklog)](https://github.com/lemonxiny55/antigravity-codex-worklog/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 [English](./README.md) | 简体中文
 
 **为 Google Antigravity 注入类似 OpenAI Codex 的「穿插式工程日志（Interleaved Commentary）」执行体验。**
@@ -52,15 +56,31 @@ Antigravity 默认提示词偏向“静默连续调用工具 + 隐藏思考块 +
 
 ## 安装方式
 
+### 方式一：通过 `npx` 一键安装（推荐）
+
+自动跨平台（Windows / macOS / Linux）将插件安装到 `~/.gemini/config/plugins/codex-worklog`：
+
+```bash
+npx antigravity-codex-worklog@latest
+```
+
+查看安装状态与文件完整性：
+
+```bash
+npx antigravity-codex-worklog@latest status
+```
+
+### 方式二：通过 `git clone` 安装
+
 将仓库直接克隆到 Antigravity 全局插件目录（`~/.gemini/config/plugins/codex-worklog`）：
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
 ```
 
-### macOS / Linux
+#### macOS / Linux
 
 ```bash
 git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git ~/.gemini/config/plugins/codex-worklog
@@ -77,25 +97,35 @@ git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git ~/.gemini
 
 ### 更新到最新版
 
+```bash
+# 通过 npx 一键更新
+npx antigravity-codex-worklog@latest update
+```
+
 ```powershell
-# Windows (PowerShell)
+# 或通过 git 更新（Windows PowerShell）
 git -C "$env:USERPROFILE\.gemini\config\plugins\codex-worklog" pull
 ```
 
 ```bash
-# macOS / Linux
+# 或通过 git 更新（macOS / Linux）
 git -C ~/.gemini/config/plugins/codex-worklog pull
 ```
 
 ### 彻底卸载
 
+```bash
+# 通过 npx 一键卸载
+npx antigravity-codex-worklog@latest uninstall
+```
+
 ```powershell
-# Windows (PowerShell)
+# 或手动卸载（Windows PowerShell）
 Remove-Item -Recurse -Force "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
 ```
 
 ```bash
-# macOS / Linux
+# 或手动卸载（macOS / Linux）
 rm -rf ~/.gemini/config/plugins/codex-worklog
 ```
 
@@ -105,13 +135,16 @@ rm -rf ~/.gemini/config/plugins/codex-worklog
 
 ```text
 antigravity-codex-worklog/
+├── package.json        # npm 包配置与 npx CLI 入口
 ├── plugin.json         # Antigravity 插件清单
+├── bin/
+│   └── cli.mjs         # 零依赖跨平台一键安装/更新/卸载脚本
 ├── rules/
 │   └── AGENTS.md       # 全局常驻穿插式工程日志规范（无 frontmatter）
 ├── assets/
 │   └── logo.svg        # 适配深浅双主题的矢量图标
 ├── README.md           # 英文说明文档
-├── README.zh-CN.md     # 中文说明文档
+├── README.zh-CN.md     # Chinese documentation
 ├── LICENSE             # MIT 开源协议
 └── .gitignore
 ```

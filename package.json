@@ -1,0 +1,45 @@
+{
+  "name": "antigravity-codex-worklog",
+  "version": "0.2.0",
+  "description": "Codex-style interleaved progress commentary and evidence-anchored engineering worklog plugin for Google Antigravity.",
+  "type": "module",
+  "bin": {
+    "antigravity-codex-worklog": "bin/cli.mjs",
+    "codex-worklog": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "rules",
+    "assets",
+    "plugin.json",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node ./bin/cli.mjs --smoke-test"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "google-antigravity",
+    "codex",
+    "worklog",
+    "commentary",
+    "ai-agent",
+    "coding-agent"
+  ],
+  "author": "lemonxiny55",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lemonxiny55/antigravity-codex-worklog.git"
+  },
+  "homepage": "https://github.com/lemonxiny55/antigravity-codex-worklog",
+  "bugs": {
+    "url": "https://github.com/lemonxiny55/antigravity-codex-worklog/issues"
+  }
+}
