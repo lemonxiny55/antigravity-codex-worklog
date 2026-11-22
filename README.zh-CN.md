@@ -16,11 +16,11 @@
 2. **穿插解说（`commentary` / `MessagePhase::Commentary`）**：在 `default.md`（*Preamble messages*）与 `gpt_5_codex_prompt.md`（*Sharing progress updates*）中定义的阶段性进展汇报，穿插于工具执行卡片之间。
 3. **最终交付（`final_answer`）**：结论与路径索引直接交付，避免把整段文件源码倾倒进对话（*Presenting your work*）。
 
-Antigravity 默认提示词偏向“静默连续调用工具 + 隐藏思考块 + 末尾统一总结”。**Codex Worklog Commentary v2.0** 借鉴 `openai/codex` 开源提示词工程与真实避坑经验（如 `openai/codex#7900` 防早停护栏），在 Antigravity 全局插件层完整复刻了这一体验。
+Antigravity 默认提示词偏向“静默连续调用工具 + 隐藏思考块 + 末尾统一总结”。**Codex Worklog Commentary v0.2.0** 借鉴 `openai/codex` 开源提示词工程与真实避坑经验（如 `openai/codex#7900` 防早停护栏），在 Antigravity 全局插件层完整复刻了这一体验。
 
 ---
 
-## 核心特性（v2.0）
+## 核心特性（v0.2.0）
 
 1. **可见通道硬约束**：强制要求把阶段汇报写入面向用户的**可见正文**，禁止只写进隐藏 `Thought` 思考块导致工具卡片之间一片空白。
 2. **智能节奏与逻辑分组**：简单问答或单次轻量读文件不刷屏；多步任务按 1~4 个关联工具为一组穿插 1~3 句汇报，且在大改动、全量测试、构建或推送前必发前置预告。

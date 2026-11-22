@@ -16,11 +16,11 @@ In OpenAI's open-source [`openai/codex`](https://github.com/openai/codex) and [`
 2. **Interleaved Commentary (`commentary` / `MessagePhase::Commentary`)**: Short, factual progress updates (`default.md` *Preamble messages*, `gpt_5_codex_prompt.md` *Sharing progress updates*) placed directly between grouped tool executions.
 3. **Final Answer (`final_answer`)**: Clean delivery without dumping raw file contents (*Presenting your work*).
 
-By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks and execute long tool chains silently. **Codex Worklog Commentary v2.0** brings that open-source Codex commentary protocol into Antigravity's native plugin rule system, including guardrails against common failure modes like premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
+By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks and execute long tool chains silently. **Codex Worklog Commentary v0.2.0** brings that open-source Codex commentary protocol into Antigravity's native plugin rule system, including guardrails against common failure modes like premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
 
 ---
 
-## Key Features (v2.0)
+## Key Features (v0.2.0)
 
 1. **Visible Channel Discipline**: Enforces writing progress updates into visible assistant message text alongside tool calls — never hidden solely inside `thought` blocks.
 2. **Smart Cadence & Logical Batching**: Skips chatter on trivial Q&A or single reads; groups 1–4 related tool calls per batch and always sends a brief preamble before heavy or state-mutating operations.

@@ -2,7 +2,7 @@
   "name": "codex-worklog",
   "displayName": "Codex Worklog Commentary",
   "description": "Codex-style interleaved progress commentary and evidence-anchored engineering worklog narration between tool calls for Antigravity.",
-  "version": "2.0.0",
+  "version": "0.2.0",
   "logo": "assets/logo.svg",
   "author": "lemonxiny55",
   "homepage": "https://github.com/lemonxiny55/antigravity-codex-worklog",
