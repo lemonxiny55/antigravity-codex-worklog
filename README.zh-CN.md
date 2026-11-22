@@ -1,0 +1,123 @@
+# Codex Worklog Commentary（Antigravity 插件）
+
+[English](./README.md) | 简体中文
+
+**为 Google Antigravity 注入类似 OpenAI Codex 的「穿插式工程日志（Interleaved Commentary）」执行体验。**
+
+在多步骤编程、排障或构建任务中，本全局插件会约束 Agent **在工具调用批次之间实时输出高信息密度的阶段汇报**，不再闷头跑完几十个命令才一次性总结——让你随时看清它的判断依据、及时发现方向偏差并在中途插话纠偏。
+
+---
+
+## 设计灵感与原理
+
+参考 OpenAI 开源项目 [`openai/codex`](https://github.com/openai/codex) 与 [`openai/harmony`](https://github.com/openai/harmony) 的公开规范，Codex 之所以透明可控，源于它把输出切分为三层：
+
+1. **内部思考（`analysis`）**：底层草稿推演，隐藏在折叠区中。
+2. **穿插解说（`commentary` / `MessagePhase::Commentary`）**：在 `default.md`（*Preamble messages*）与 `gpt_5_codex_prompt.md`（*Sharing progress updates*）中定义的阶段性进展汇报，穿插于工具执行卡片之间。
+3. **最终交付（`final_answer`）**：结论与路径索引直接交付，避免把整段文件源码倾倒进对话（*Presenting your work*）。
+
+Antigravity 默认提示词偏向“静默连续调用工具 + 隐藏思考块 + 末尾统一总结”。**Codex Worklog Commentary v2.0** 借鉴 `openai/codex` 开源提示词工程与真实避坑经验（如 `openai/codex#7900` 防早停护栏），在 Antigravity 全局插件层完整复刻了这一体验。
+
+---
+
+## 核心特性（v2.0）
+
+1. **可见通道硬约束**：强制要求把阶段汇报写入面向用户的**可见正文**，禁止只写进隐藏 `Thought` 思考块导致工具卡片之间一片空白。
+2. **智能节奏与逻辑分组**：简单问答或单次轻量读文件不刷屏；多步任务按 1~4 个关联工具为一组穿插 1~3 句汇报，且在大改动、全量测试、构建或推送前必发前置预告。
+3. **三段式证据锚点微循环**：每段汇报固定覆盖 **事实与证据**（精确计数、路径、报错原文、CI 状态）、**决策与风控边界**（参数调整依据、未触碰无关文件确认）与 **下一步动作预告**。
+4. **防提前结束回合护栏**：规避 `openai/codex#7900` 典型坑——严禁在刚输出“接下来我将……”后未附带工具调用就提前结束回合。
+5. **Plan / Execute 双阶段穿透**：兼容 Antigravity 的 `exit_plan_mode` 规划-执行双模型切换，确保进入实际改代码阶段后仍保持穿插汇报。
+6. **自动语言镜像与工单口吻**：规则内核采用高指令遵循度的英文编写，输出语言自动跟随用户（中文提问即输出干练中文工程日志），去除客套寒暄且不在最终回复倾倒整文件正文。
+
+---
+
+## 效果示例
+
+```text
+开局宣告：
+我会从最新 origin/main 创建独立文档工作树处理本次修改，不触碰原仓库既有未提交改动，完成后核验站内链接与 CI 状态。
+
+> 运行了 3 个命令（git status、git worktree add、链接校验）
+
+独立工作树已创建，未改动原仓库 4 项本地修改。76 个站内链接已完成本地核验，另有 2 个外链连接超时正在单独复查。下一步我将补测外链并创建 PR。
+
+> 运行了 2 个命令（curl 复查、gh pr create）
+
+文档 PR #18 已创建，Node 22/24 CI 均通过，当前无待处理审查意见。
+```
+
+> **中途纠偏技巧**：由于每段汇报都会明确写明**下一步动作预告**，一旦发现它准备改错文件或方向跑偏，无需先点停止，直接在底部输入框发消息告诉它如何调整。Antigravity 会在当前命令刚结束时立即拦截原路线并按你的新指示转向。
+
+---
+
+## 安装方式
+
+将仓库直接克隆到 Antigravity 全局插件目录（`~/.gemini/config/plugins/codex-worklog`）：
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
+```
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/lemonxiny55/antigravity-codex-worklog.git ~/.gemini/config/plugins/codex-worklog
+```
+
+### 启用生效
+
+1. 重启 Antigravity（或重载服务端后新开会话），系统会自动发现并加载该全局插件。
+2. 在左侧 **Skills & Customizations** 面板中找到 **Codex Worklog Commentary**，可随时一键开启或关闭，无需手动删文件。
+
+---
+
+## 更新与卸载
+
+### 更新到最新版
+
+```powershell
+# Windows (PowerShell)
+git -C "$env:USERPROFILE\.gemini\config\plugins\codex-worklog" pull
+```
+
+```bash
+# macOS / Linux
+git -C ~/.gemini/config/plugins/codex-worklog pull
+```
+
+### 彻底卸载
+
+```powershell
+# Windows (PowerShell)
+Remove-Item -Recurse -Force "$env:USERPROFILE\.gemini\config\plugins\codex-worklog"
+```
+
+```bash
+# macOS / Linux
+rm -rf ~/.gemini/config/plugins/codex-worklog
+```
+
+---
+
+## 仓库结构
+
+```text
+antigravity-codex-worklog/
+├── plugin.json         # Antigravity 插件清单
+├── rules/
+│   └── AGENTS.md       # 全局常驻穿插式工程日志规范（无 frontmatter）
+├── assets/
+│   └── logo.svg        # 适配深浅双主题的矢量图标
+├── README.md           # 英文说明文档
+├── README.zh-CN.md     # 中文说明文档
+├── LICENSE             # MIT 开源协议
+└── .gitignore
+```
+
+---
+
+## 开源协议
+
+[MIT](./LICENSE) © 2026 [lemonxiny55](https://github.com/lemonxiny55)

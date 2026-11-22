@@ -1,0 +1,15 @@
+{
+  "name": "codex-worklog",
+  "displayName": "Codex Worklog Commentary",
+  "description": "Codex-style interleaved progress commentary and evidence-anchored engineering worklog narration between tool calls for Antigravity.",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "author": "lemonxiny55",
+  "homepage": "https://github.com/lemonxiny55/antigravity-codex-worklog",
+  "repository": "https://github.com/lemonxiny55/antigravity-codex-worklog",
+  "suggestedPrompts": [
+    "Audit this repository's build and test pipeline with step-by-step worklog updates",
+    "Trace and fix the failing test while narrating each verification milestone",
+    "Refactor this module safely in small batches with progress commentary"
+  ]
+}
