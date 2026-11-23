@@ -1,6 +1,6 @@
 {
   "name": "antigravity-codex-worklog",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Codex-style interleaved progress commentary and evidence-anchored engineering worklog plugin for Google Antigravity.",
   "type": "module",
   "bin": {
@@ -10,7 +10,7 @@
   "files": [
     "bin",
     "rules",
-    "assets",
+    "assets/logo.svg",
     "plugin.json",
     "README.md",
     "README.zh-CN.md",
@@ -27,7 +27,11 @@
     "worklog",
     "commentary",
     "ai-agent",
-    "coding-agent"
+    "coding-agent",
+    "interleaved-commentary",
+    "progress-updates",
+    "transparency",
+    "tool-preamble"
   ],
   "author": "lemonxiny55",
   "license": "MIT",

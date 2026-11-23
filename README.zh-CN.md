@@ -6,9 +6,48 @@
 
 [English](./README.md) | 简体中文
 
-**为 Google Antigravity 注入类似 OpenAI Codex 的「穿插式工程日志（Interleaved Commentary）」执行体验。**
+> **受够了 AI 闷头在折叠 `Thought` 块里跑完十几个工具，最后只丢出一句“改好了”？**  
+> 为 Google Antigravity 注入类似 OpenAI Codex 的「穿插式实时进展播报 + 带证据锚点的工程工作日志」，让你在工具调用之间实时看清依据、发现跑偏并中途插话纠偏。
 
-在多步骤编程、排障或构建任务中，本全局插件会约束 Agent **在工具调用批次之间实时输出高信息密度的阶段汇报**，不再闷头跑完几十个命令才一次性总结——让你随时看清它的判断依据、及时发现方向偏差并在中途插话纠偏。
+<!-- TODO: 录制 20 秒演示 GIF 后替换此处占位 -->
+<!-- ![Codex Worklog 演示](./assets/demo.gif) -->
+
+---
+
+## 10 秒快速上手
+
+```bash
+npx antigravity-codex-worklog@latest
+```
+
+重启 Antigravity（或新开会话），即可在左侧 **Skills & Customizations** 面板随时开启或关闭 **Codex Worklog Commentary**。
+
+---
+
+## 装完前后对比（Before / After）
+
+**没装插件前（默认静默工具链）：**
+```text
+[折叠的 Thought 思考块]
+> 静默连续调用了 12 个工具...
+“已经帮你改好了，测试也看过了，没有问题！”
+```
+
+**装上 `codex-worklog` 后（实时穿插证据日志）：**
+```text
+开局宣告：
+我会从最新 origin/main 创建独立文档工作树处理本次修改，不触碰原仓库既有未提交改动，完成后核验站内链接与 CI 状态。
+
+> 运行了 3 个命令（git status、git worktree add、链接校验）
+
+独立工作树已创建，未改动原仓库 4 项本地修改。76 个站内链接已完成本地核验，另有 2 个外链连接超时正在单独复查。下一步我将补测外链并创建 PR。
+
+> 运行了 2 个命令（curl 复查、gh pr create）
+
+文档 PR #18 已创建，Node 22/24 CI 均通过，当前无待处理审查意见。
+```
+
+> **中途纠偏技巧**：由于每段汇报都会明确写明**下一步动作预告**，一旦发现它准备改错文件或方向跑偏，无需先点停止，直接在底部输入框发消息告诉它如何调整。Antigravity 会在当前命令刚结束时立即拦截原路线并按你的新指示转向。
 
 ---
 
@@ -35,42 +74,15 @@ Antigravity 默认提示词偏向“静默连续调用工具 + 隐藏思考块 +
 
 ---
 
-## 效果示例
+## 其他安装与状态查看
 
-```text
-开局宣告：
-我会从最新 origin/main 创建独立文档工作树处理本次修改，不触碰原仓库既有未提交改动，完成后核验站内链接与 CI 状态。
-
-> 运行了 3 个命令（git status、git worktree add、链接校验）
-
-独立工作树已创建，未改动原仓库 4 项本地修改。76 个站内链接已完成本地核验，另有 2 个外链连接超时正在单独复查。下一步我将补测外链并创建 PR。
-
-> 运行了 2 个命令（curl 复查、gh pr create）
-
-文档 PR #18 已创建，Node 22/24 CI 均通过，当前无待处理审查意见。
-```
-
-> **中途纠偏技巧**：由于每段汇报都会明确写明**下一步动作预告**，一旦发现它准备改错文件或方向跑偏，无需先点停止，直接在底部输入框发消息告诉它如何调整。Antigravity 会在当前命令刚结束时立即拦截原路线并按你的新指示转向。
-
----
-
-## 安装方式
-
-### 方式一：通过 `npx` 一键安装（推荐）
-
-自动跨平台（Windows / macOS / Linux）将插件安装到 `~/.gemini/config/plugins/codex-worklog`：
-
-```bash
-npx antigravity-codex-worklog@latest
-```
-
-查看安装状态与文件完整性：
+### 查看 `npx` 安装状态与完整性
 
 ```bash
 npx antigravity-codex-worklog@latest status
 ```
 
-### 方式二：通过 `git clone` 安装
+### 通过 `git clone` 手动安装
 
 将仓库直接克隆到 Antigravity 全局插件目录（`~/.gemini/config/plugins/codex-worklog`）：
 
@@ -144,7 +156,7 @@ antigravity-codex-worklog/
 ├── assets/
 │   └── logo.svg        # 适配深浅双主题的矢量图标
 ├── README.md           # 英文说明文档
-├── README.zh-CN.md     # Chinese documentation
+├── README.zh-CN.md     # 中文说明文档
 ├── LICENSE             # MIT 开源协议
 └── .gitignore
 ```

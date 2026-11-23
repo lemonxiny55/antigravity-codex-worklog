@@ -1,4 +1,4 @@
-# Codex Worklog Commentary for Antigravity
+# Codex Worklog Commentary
 
 [![npm version](https://img.shields.io/npm/v/antigravity-codex-worklog.svg)](https://www.npmjs.com/package/antigravity-codex-worklog)
 [![GitHub release](https://img.shields.io/github/v/release/lemonxiny55/antigravity-codex-worklog)](https://github.com/lemonxiny55/antigravity-codex-worklog/releases)
@@ -6,9 +6,52 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-**Bring OpenAI Codex-style interleaved engineering commentary (`Commentary` / `Tool Preambles`) to Google Antigravity.**
+> **Stop watching your AI agent run 15 silent tool calls inside collapsed `Thought` blocks just to say "Done!"**  
+> Bring OpenAI Codex-style live progress commentary and evidence-anchored engineering worklogs between tool batches to Google Antigravity — so you can verify facts live and steer mid-run.
 
-Instead of silently running dozens of tool calls and summarizing only at the very end, this global Antigravity plugin instructs the agent to emit compact, evidence-anchored worklog updates **between logical tool batches** — letting you follow its reasoning live, spot directional drift early, and steer mid-execution.
+<!-- TODO: Replace with recorded 20s demo -->
+<!-- ![Codex Worklog Demo](./assets/demo.gif) -->
+
+---
+
+## Quick Start (10 Seconds)
+
+```bash
+npx antigravity-codex-worklog@latest
+```
+
+Restart Antigravity (or start a new session), then toggle **Codex Worklog Commentary** in **Skills & Customizations**.
+
+---
+
+## Before vs. After
+
+**Without plugin (default silent chain):**
+```text
+[Collapsed Thought block]
+> Ran 12 tools silently...
+"Done! I updated the files and checked everything."
+```
+
+**With `codex-worklog` enabled (live interleaved evidence):**
+```text
+Initial Preamble:
+I'll create an isolated worktree from origin/main for the documentation fix
+without touching existing dirty media files, then verify link checks and CI.
+
+> Ran 3 commands (git status, git worktree add, link check)
+
+Updated both READMEs in the isolated worktree while leaving 4 unrelated local
+changes untouched. Local check verified 76 internal links; 2 external URLs hit
+timeouts and are being re-checked individually. Next, I'll verify the external
+URLs and open the PR.
+
+> Ran 2 commands (curl verify, gh pr create)
+
+PR #18 created and CI is green on Node 22/24. No pending review comments remain.
+```
+
+> **Tip — Steering Mid-Execution**: Because every update previews the exact next step, if you see the agent heading in the wrong direction, simply send a message while it is still working. Antigravity queues your message and redirects immediately after the current tool call finishes.
 
 ---
 
@@ -35,46 +78,15 @@ By default, Antigravity models tend to place intermediate notes into collapsible
 
 ---
 
-## Example Timeline
+## Alternative Installation & Status Check
 
-```text
-Initial Preamble:
-I'll create an isolated worktree from origin/main for the documentation fix
-without touching existing dirty media files, then verify link checks and CI.
-
-> Ran 3 commands (git status, git worktree add, link check)
-
-Updated both READMEs in the isolated worktree while leaving 4 unrelated local
-changes untouched. Local check verified 76 internal links; 2 external URLs hit
-timeouts and are being re-checked individually. Next, I'll verify the external
-URLs and open the PR.
-
-> Ran 2 commands (curl verify, gh pr create)
-
-PR #18 created and CI is green on Node 22/24. No pending review comments remain.
-```
-
-> **Tip — Steering Mid-Execution**: Because every update previews the exact next step, if you see the agent heading in the wrong direction, simply send a message while it is still working. Antigravity queues your message and redirects immediately after the current tool call finishes.
-
----
-
-## Installation
-
-### Option 1: One-Command Install via `npx` (Recommended)
-
-Automatically installs the plugin into `~/.gemini/config/plugins/codex-worklog` on Windows, macOS, and Linux:
-
-```bash
-npx antigravity-codex-worklog@latest
-```
-
-Check installation status:
+### Check `npx` Installation Status
 
 ```bash
 npx antigravity-codex-worklog@latest status
 ```
 
-### Option 2: Install via `git clone`
+### Install via `git clone`
 
 Clone directly into your global Antigravity plugins directory (`~/.gemini/config/plugins/codex-worklog`):
 
