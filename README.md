@@ -7,7 +7,7 @@
 English | [简体中文](./README.zh-CN.md)
 
 > **Stop watching your AI agent run 15 silent tool calls inside collapsed `Thought` blocks just to say "Done!"**  
-> Bring OpenAI Codex-style live progress commentary and evidence-anchored engineering worklogs between tool batches to Google Antigravity — so you can verify facts live and steer mid-run.
+> Bring OpenAI Codex-style milestone progress commentary and evidence-anchored engineering worklogs to Google Antigravity — high signal, zero per-command chatter, so you can verify facts live and steer mid-run.
 
 <!-- TODO: Replace with recorded 20s demo -->
 <!-- ![Codex Worklog Demo](./assets/demo.gif) -->
@@ -63,18 +63,18 @@ In OpenAI's open-source [`openai/codex`](https://github.com/openai/codex) and [`
 2. **Interleaved Commentary (`commentary` / `MessagePhase::Commentary`)**: Short, factual progress updates (`default.md` *Preamble messages*, `gpt_5_codex_prompt.md` *Sharing progress updates*) placed directly between grouped tool executions.
 3. **Final Answer (`final_answer`)**: Clean delivery without dumping raw file contents (*Presenting your work*).
 
-By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks and execute long tool chains silently. **Codex Worklog Commentary v0.2.0** brings that open-source Codex commentary protocol into Antigravity's native plugin rule system, including guardrails against common failure modes like premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
+By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks and execute long tool chains silently. **Codex Worklog Commentary v0.3.0** brings that open-source Codex commentary protocol into Antigravity's native plugin rule system — balancing live visibility with silent chaining inside each milestone, plus guardrails against premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
 
 ---
 
-## Key Features (v0.2.0)
+## Key Features (v0.3.0)
 
-1. **Visible Channel Discipline**: Enforces writing progress updates into visible assistant message text alongside tool calls — never hidden solely inside `thought` blocks.
-2. **Smart Cadence & Logical Batching**: Skips chatter on trivial Q&A or single reads; groups 1–4 related tool calls per batch and always sends a brief preamble before heavy or state-mutating operations.
-3. **Evidence-Anchored 3-Part Micro-Cycle**: Every update covers concrete **Facts & Evidence** (counts, paths, exact errors, CI status), **Decision & Guardrail** (parameter tweaks, untouched files), and **Next Action Preview**.
+1. **Visible Channel Discipline + Silent Chaining**: Writes progress updates into visible assistant message text alongside tool calls — never buried solely inside `thought` blocks — while chaining sequential read-only probes, minor error retries, and related small edits silently inside a milestone.
+2. **Milestone-Driven Cadence (Anti-Chatter)**: Skips trivial Q&A and 1–2 quick lookups; emits a crisp 1–2 sentence initial preamble and typically 2–4 milestone updates per medium/large task (on phase completion with concrete new evidence, real blockers/pivots, or before high-impact/external actions).
+3. **Evidence-Anchored Updates (No Boilerplate)**: Reports compact, concrete results (counts, paths, exact errors, pass/fail deltas, PR/CI status, and idempotency/deduplication checks before retrying external actions) plus scope guardrails and next direction when relevant.
 4. **Anti-Premature-Termination Guardrail**: Prevents the `openai/codex#7900` failure pattern where an agent stops its turn right after outputting an interim status sentence.
-5. **Plan-to-Execution Continuity**: Preserves interleaved commentary across Antigravity's dual-stage workflow (`exit_plan_mode` handoff from planning to execution).
-6. **Language Mirroring & Dry Worklog Tone**: Automatically writes in the user's language (English, Chinese, etc.) with zero conversational filler and no full-file dumping at the end.
+5. **Plan-to-Execution Continuity**: Preserves milestone-driven visible updates across Antigravity's dual-stage workflow (`exit_plan_mode` handoff from planning to execution).
+6. **Language Mirroring & Dry Worklog Tone**: Automatically writes in the user's language (English, Chinese, etc.) with zero conversational filler and cites file paths instead of dumping full file contents.
 
 ---
 

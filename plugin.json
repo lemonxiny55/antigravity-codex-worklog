@@ -1,8 +1,8 @@
 {
   "name": "codex-worklog",
   "displayName": "Codex Worklog Commentary",
-  "description": "Stop silent tool chains. Enforces Codex-style live progress commentary and evidence-anchored worklogs between tool batches so you can verify and steer.",
-  "version": "0.2.1",
+  "description": "Stop silent tool chains without per-command chatter. Enforces Codex-style milestone commentary and evidence-anchored worklogs so you can verify live.",
+  "version": "0.3.0",
   "logo": "assets/logo.svg",
   "author": "lemonxiny55",
   "homepage": "https://github.com/lemonxiny55/antigravity-codex-worklog",
