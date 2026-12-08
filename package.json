@@ -1,6 +1,6 @@
 {
   "name": "antigravity-codex-worklog",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Codex-style interleaved progress commentary and evidence-anchored engineering worklog plugin for Google Antigravity.",
   "type": "module",
   "bin": {

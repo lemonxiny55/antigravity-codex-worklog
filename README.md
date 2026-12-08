@@ -63,17 +63,17 @@ In OpenAI's open-source [`openai/codex`](https://github.com/openai/codex) and [`
 2. **Interleaved Commentary (`commentary` / `MessagePhase::Commentary`)**: Short, factual progress updates (`default.md` *Preamble messages*, `gpt_5_codex_prompt.md` *Sharing progress updates*) placed directly between grouped tool executions.
 3. **Final Answer (`final_answer`)**: Clean delivery without dumping raw file contents (*Presenting your work*).
 
-By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks and execute long tool chains silently. **Codex Worklog Commentary v0.3.0** brings that open-source Codex commentary protocol into Antigravity's native plugin rule system — balancing live visibility with silent chaining inside each milestone, plus guardrails against premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
+By default, Antigravity models tend to place intermediate notes into collapsible `Thought` blocks (or status bars like `update_focus`) and execute long tool chains silently. **Codex Worklog Commentary v0.3.1** brings OpenAI Codex's adaptive commentary protocol into Antigravity's native plugin rule system — balancing short silent chaining with a long-run anti-black-box interval floor, plus guardrails against premature turn termination (`openai/codex#7900`) and Plan-to-Execution drift.
 
 ---
 
-## Key Features (v0.3.0)
+## Key Features (v0.3.1)
 
-1. **Visible Channel Discipline + Silent Chaining**: Writes progress updates into visible assistant message text alongside tool calls — never buried solely inside `thought` blocks — while chaining sequential read-only probes, minor error retries, and related small edits silently inside a milestone.
-2. **Milestone-Driven Cadence (Anti-Chatter)**: Skips trivial Q&A and 1–2 quick lookups; emits a crisp 1–2 sentence initial preamble and typically 2–4 milestone updates per medium/large task (on phase completion with concrete new evidence, real blockers/pivots, or before high-impact/external actions).
+1. **Non-Substitutable Visible Channel + Short Silent Chaining**: Writes progress updates into visible assistant text alongside tool calls — explicitly forbidding `thought` blocks, `update_focus`, or `update_steps` from replacing visible commentary — while chaining 2–5 closely related probes, quick retries, or small edits silently.
+2. **Adaptive Milestone & Interval Cadence (Anti-Chatter & Anti-Black-Box)**: Skips trivial Q&A and 1–2 quick lookups; emits a crisp 1–2 sentence initial preamble, updates on meaningful discoveries/pivots or before high-impact/external actions, and enforces a `~5–6` tool-call interval floor so long read-only research never goes silent for minutes.
 3. **Evidence-Anchored Updates (No Boilerplate)**: Reports compact, concrete results (counts, paths, exact errors, pass/fail deltas, PR/CI status, and idempotency/deduplication checks before retrying external actions) plus scope guardrails and next direction when relevant.
 4. **Anti-Premature-Termination Guardrail**: Prevents the `openai/codex#7900` failure pattern where an agent stops its turn right after outputting an interim status sentence.
-5. **Plan-to-Execution Continuity**: Preserves milestone-driven visible updates across Antigravity's dual-stage workflow (`exit_plan_mode` handoff from planning to execution).
+5. **Plan-to-Execution Continuity**: Preserves visible adaptive progress updates across Antigravity's dual-stage workflow (`exit_plan_mode` handoff from planning to execution).
 6. **Language Mirroring & Dry Worklog Tone**: Automatically writes in the user's language (English, Chinese, etc.) with zero conversational filler and cites file paths instead of dumping full file contents.
 
 ---
